@@ -1,0 +1,46 @@
+/* All motion on the homepage. motion.js adds .motion to <html>, and leaves it
+   off for people who ask their device for less movement. */
+
+.motion { scroll-behavior: smooth; interpolate-size: allow-keywords; --out: cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+/* Blocks rise into place the first time they are seen. */
+.motion .rise:not(.in) { opacity: 0; }
+.motion .rise.in { animation: rise 0.7s var(--out) var(--wait, 0s) backwards; }
+@keyframes rise { from { opacity: 0; translate: 0 28px; } }
+
+/* Hero: the photo's star turns and opens, then the ticket swings in. */
+.motion .starpic:not(.in), .motion .pass:not(.in) { opacity: 0; }
+.motion .starpic.in { animation: appear 0.4s backwards; }
+.motion .starpic.in clipPath path { transform-box: view-box; transform-origin: 12px 12px; animation: open 1.2s var(--out) backwards; }
+.motion .pass.in { animation: swing 0.8s var(--out) 0.65s backwards; }
+@keyframes appear { from { opacity: 0; } }
+@keyframes open { from { transform: rotate(-90deg) scale(0.55); } }
+@keyframes swing { from { opacity: 0; translate: 60px 30px; rotate: 14deg; } }
+
+/* Star rows and commission bars fill from the left. */
+.motion .fill:not(.in) { clip-path: inset(0 100% 0 0); }
+.motion .fill.in { animation: fill 1s var(--out) var(--wait, 0s) backwards; }
+@keyframes fill { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.motion #k { transition: width 0.25s var(--out); }
+
+/* Filtering the project list. */
+.motion .list [data-c] { animation: appear 0.35s backwards; }
+
+/* Hover and press. */
+.motion .pc { transition: translate 0.25s var(--out); }
+.motion .pc:hover { translate: 0 -5px; }
+.motion .pc .s img, .motion .pr .s img { transition: rotate 0.6s var(--out); }
+.motion .pc:hover .s img, .motion .pr:hover .s img { rotate: 180deg; }
+.motion .btn, .motion .go, .motion .chip, .motion .find button { transition: background 0.15s, color 0.15s, border-color 0.15s, scale 0.15s; }
+.motion :is(.btn, .go, .chip, .find button):active { scale: 0.97; }
+
+/* Questions open smoothly and the plus turns into a minus. */
+.motion .fq::details-content { height: 0; overflow: clip; transition: height 0.3s var(--out), content-visibility 0.3s allow-discrete; }
+.motion .fq[open]::details-content { height: auto; }
+.motion .fq i::after { transition: transform 0.3s var(--out); }
+.motion .fq[open] i::after { display: block; transform: rotate(0deg); }
+
+@media print {
+  .motion .rise:not(.in), .motion .starpic:not(.in), .motion .pass:not(.in) { opacity: 1; }
+  .motion .fill:not(.in) { clip-path: none; }
+}
