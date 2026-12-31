@@ -1,0 +1,50 @@
+/* Same design tokens as the homepage design. */
+:root {
+  --ground: #f4f6ee;
+  --surface: #ffffff;
+  --ink: #161c11;
+  --muted: #56604d;
+  --line: #d3dac6;
+  --primary: #2e6417;
+  --deep: #17300c;
+  --deep-line: #3a5530;
+  --on-deep: #eef3e4;
+  --on-deep-muted: #b7c7a8;
+  --leaf: #a9d468;
+  --star: #f0802f;
+  --radius: 14px;
+  --font-body: "Geist", sans-serif;
+  --font-display: "Source Serif 4", serif;
+  --margin: clamp(20px, 5vw, 96px);
+  --gap-section: clamp(72px, 8vw, 136px);
+}
+
+* { margin: 0; box-sizing: border-box; }
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 clamp(17px, 1.35vw, 22px) / 1.45 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+h1, h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+h2 { font-size: clamp(38px, 4vw, 76px); line-height: 1.05; }
+
+p { text-wrap: pretty; }
+
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+.section { padding: var(--gap-section) var(--margin); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}

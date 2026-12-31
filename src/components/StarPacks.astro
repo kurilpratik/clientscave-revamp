@@ -1,0 +1,166 @@
+---
+const asset = (name: string) => `/homepage/assets/${name}`;
+
+const packs = [
+  {
+    name: "Hustler",
+    price: "₹299",
+    rate: "₹5.44 per Star, our lowest rate",
+    pile: "HInQRZij87.svg",
+    stars: "55 Stars",
+    bonus: "5 of them free",
+    perks: ["Unlocks 9 to 18 projects", "Featured tag on your profile", "Covered by the 48-hour refund"],
+  },
+  {
+    name: "Closer",
+    price: "₹999",
+    rate: "₹6.24 per Star",
+    pile: "GnKPfOpoye.svg",
+    stars: "160 Stars",
+    bonus: "20 of them free",
+    perks: [
+      "Unlocks 26 to 53 projects",
+      "Free PlutoPrime Agency plan, worth $29",
+      "100% Starback if you win no client",
+    ],
+    featured: true,
+  },
+  {
+    name: "Elite",
+    price: "₹2,499",
+    rate: "₹5.55 per Star",
+    pile: "5KdEqpaVIt.svg",
+    stars: "450 Stars",
+    bonus: "50 of them free",
+    perks: [
+      "Unlocks 75 to 150 projects",
+      "Free PlutoPrime Enterprise, worth $49",
+      "Starback and new projects by email",
+    ],
+  },
+];
+---
+
+<section class="section packs" id="packs">
+  <div class="head">
+    <h2>Packs priced in projects, not only Stars.</h2>
+    <p>
+      Each card says how many projects it unlocks and what one Star costs. Closer stands out as the middle choice, and
+      the small Sampler sits below.
+    </p>
+  </div>
+
+  <div class="cards">
+    {
+      packs.map((p) => (
+        <article class:list={["card", { featured: p.featured }]}>
+          <h3>{p.name}</h3>
+          <strong class="price">{p.price}</strong>
+          <p class="rate">{p.rate}</p>
+          <img class="pile" src={asset(p.pile)} alt="" />
+          <div class="stars">
+            <span>{p.stars}</span>
+            <span class="bonus">{p.bonus}</span>
+          </div>
+          <ul>
+            {p.perks.map((perk) => (
+              <li>{perk}</li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+  </div>
+
+  <div class="sampler">
+    <h3>Sampler</h3>
+    <span class="count"><img src="/favicon.svg" alt="" width="20" height="20" />20 Stars</span>
+    <p>Unlocks 3 to 6 projects. Try it before you buy a bigger pack.</p>
+    <strong>₹149</strong>
+  </div>
+  <p class="key">Every star drawn on a card stands for 5 Stars. Green ones are free.</p>
+</section>
+
+<style>
+  .packs { background: var(--surface); }
+  .head {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 24px 64px;
+    align-items: end;
+    margin-bottom: clamp(36px, 3.4vw, 64px);
+  }
+  .head h2 { max-width: 12em; }
+  .head p { color: var(--muted); }
+
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .card {
+    padding: clamp(24px, 2.2vw, 40px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--ground);
+    font-size: 17px;
+  }
+  h3 { font-size: 20px; font-weight: 600; line-height: 1.3; }
+  .price {
+    display: block;
+    margin-top: 22px;
+    font: 700 clamp(52px, 5vw, 84px) / 0.9 var(--font-display);
+    letter-spacing: -0.035em;
+  }
+  .rate { margin-top: 14px; color: var(--muted); }
+  .pile { width: 100%; margin-top: 26px; }
+  .stars { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; margin-top: 10px; }
+  .bonus { color: var(--primary); }
+  ul {
+    display: grid;
+    gap: 10px;
+    margin-top: 24px;
+    padding: 24px 0 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+  }
+  li { position: relative; padding-left: 26px; }
+  li:first-child { font-weight: 600; }
+  li::before {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 5px;
+    width: 6px;
+    height: 11px;
+    border: solid var(--primary);
+    border-width: 0 2px 2px 0;
+    transform: rotate(42deg);
+  }
+
+  .featured { border-color: var(--deep); background: var(--deep); color: var(--on-deep); }
+  .featured .rate { color: var(--on-deep-muted); }
+  .featured .bonus { color: var(--leaf); }
+  .featured ul { border-color: var(--deep-line); }
+  .featured li::before { border-color: var(--leaf); }
+
+  .sampler {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 32px;
+    margin-top: 20px;
+    padding: 24px clamp(24px, 2.2vw, 40px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--ground);
+    font-size: 17px;
+  }
+  .sampler h3 { font: 700 26px/1.2 var(--font-display); }
+  .sampler p { color: var(--muted); }
+  .sampler strong { margin-left: auto; font: 700 32px/1 var(--font-display); }
+  .count { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; }
+  .key { margin-top: 20px; color: var(--muted); font-size: 16px; }
+
+  @media (max-width: 960px) {
+    .head, .cards { grid-template-columns: 1fr; }
+    .sampler strong { margin-left: 0; }
+    .sampler p { flex-basis: 100%; order: 3; }
+  }
+</style>

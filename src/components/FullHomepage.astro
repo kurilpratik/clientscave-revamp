@@ -1,0 +1,144 @@
+---
+// The homepage design lives in public/homepage/index.html and is drawn at 1440px.
+// This section previews the top of it; the button opens the whole page.
+const src = "/homepage/index.html";
+---
+
+<section class="section full" id="homepage">
+  <div class="head">
+    <h2>The full homepage</h2>
+    <p>This is the working design. Try the search and the project filters here, or open the whole website.</p>
+    <a class="button" href={src} target="_blank" rel="noopener">Open website in new tab</a>
+  </div>
+  <div class="window">
+    <div class="preview">
+      <iframe src={src} title="Preview of the new ClientsCave homepage" width="1440" height="10138" scrolling="no"></iframe>
+      <div class="fade"></div>
+    </div>
+    <a class="button floating" href={src} target="_blank" rel="noopener">Open website in new tab</a>
+  </div>
+</section>
+
+<script>
+  const DESIGN_WIDTH = 1440;
+  const FADE = 560; // design px shown, fading out, after the last full section
+  const LAST_SECTION = "main > section:nth-of-type(4)"; // "You see everything except how to reach them."
+
+  const box = document.querySelector<HTMLElement>(".window")!;
+  const frame = box.querySelector("iframe")!;
+  const topButton = document.querySelector(".head .button")!;
+  const floating = box.querySelector<HTMLElement>(".floating")!;
+
+  function fit() {
+    const doc = frame.contentDocument;
+    const scale = box.clientWidth / DESIGN_WIDTH;
+    const end = doc?.querySelector(LAST_SECTION)?.getBoundingClientRect().bottom || 2974;
+    frame.style.height = `${doc?.body?.offsetHeight || 10138}px`;
+    frame.style.transform = `scale(${scale})`;
+    box.style.height = `${(end + FADE) * scale}px`;
+    box.style.setProperty("--fade", `${FADE * scale}px`);
+  }
+
+  function setUp() {
+    const doc = frame.contentDocument;
+    const last = doc?.querySelector(LAST_SECTION);
+    if (!doc || !last) return;
+
+    // Keep the keyboard out of everything below the fade.
+    doc.querySelectorAll<HTMLElement>("main > section, footer").forEach((el) => {
+      if (last.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) el.inert = true;
+    });
+
+    // Menu links to parts below the fade open the full website at that part.
+    doc.addEventListener("click", (e) => {
+      const link = (e.target as Element).closest('a[href^="#"]');
+      const hash = link?.getAttribute("href") ?? "";
+      if (hash.length < 2 || !doc.querySelector(hash)?.closest("[inert]")) return;
+      e.preventDefault();
+      window.open(frame.src + hash, "_blank", "noopener");
+    });
+
+    new ResizeObserver(fit).observe(doc.body);
+    fit();
+  }
+
+  new ResizeObserver(fit).observe(box);
+  frame.addEventListener("load", setUp);
+  if (frame.contentDocument?.readyState === "complete") setUp();
+
+  // Only float the button once the one in the heading has scrolled away.
+  new IntersectionObserver((entries) => {
+    floating.classList.toggle("hidden", entries[entries.length - 1].isIntersecting);
+  }).observe(topButton);
+</script>
+
+<style>
+  .full { background: var(--leaf); }
+  .head {
+    display: grid;
+    justify-items: center;
+    margin-bottom: clamp(40px, 3.8vw, 72px);
+    text-align: center;
+  }
+  p { max-width: 30em; margin-top: 20px; text-wrap: balance; }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 68px;
+    margin-top: 32px;
+    padding: 0 40px;
+    border-radius: 10px;
+    background: var(--deep);
+    color: var(--surface);
+    font-size: 21px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.15s;
+  }
+  .button:hover { background: var(--primary); }
+  .button:focus-visible { outline-color: var(--ink); }
+
+  .window {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+  .preview {
+    position: absolute;
+    inset: 0;
+    /* clip, not hidden: links inside the design must scroll this page, not the box */
+    overflow: clip;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; }
+  .fade {
+    position: absolute;
+    inset: auto -1px -1px;
+    height: var(--fade, 560px);
+    background: linear-gradient(to bottom, transparent, var(--leaf) 88%);
+    pointer-events: none;
+  }
+  .floating {
+    position: sticky;
+    bottom: 32px;
+    margin: 0 0 clamp(16px, 5vw, 96px);
+    /* Orange stands out over the white, dark and green parts of the preview. */
+    background: var(--star);
+    color: var(--ink);
+    box-shadow: 0 12px 32px rgb(23 48 12 / 0.35);
+    transition: background 0.15s, opacity 0.2s, visibility 0.2s;
+  }
+  .floating:hover { background: #f79a54; }
+  .floating.hidden { opacity: 0; visibility: hidden; }
+
+  @media (max-width: 600px) {
+    .button { min-height: 58px; padding: 0 28px; font-size: 18px; }
+    .floating { bottom: 20px; }
+  }
+</style>
