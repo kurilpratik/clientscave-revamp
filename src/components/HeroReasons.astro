@@ -1,0 +1,99 @@
+---
+import { Image } from "astro:assets";
+import headline from "../assets/hero/headline.png";
+import photo from "../assets/hero/photo.png";
+import search from "../assets/hero/search.png";
+import ticket from "../assets/hero/ticket.png";
+import projects from "../assets/hero/projects.png";
+
+// The images are crops of src/assets/proposed.png.
+const parts = [
+  {
+    src: headline,
+    alt: "Headline: Message clients directly. Skip the bid queue.",
+    title: "Your headline, made bigger",
+    why: "We kept your words because they already say what freelancers get and what they avoid. On a plain background they’re easier to read than over a video.",
+  },
+  {
+    src: photo,
+    alt: "A freelancer smiling on the phone, in a photo cut to the shape of the logo’s star",
+    title: "A freelancer on a call",
+    why: "She is doing what the headline promises: talking to a client directly. The photo is cut to the star in your logo, so the picture belongs to ClientsCave.",
+  },
+  {
+    src: search,
+    alt: "Project search bar with the G2 rating below it",
+    title: "Search in place of two buttons",
+    why: "A freelancer’s first question is whether there is work for them. Search answers it right away, the button says how many projects are open, and the G2 rating sits close by for trust.",
+  },
+  {
+    src: ticket,
+    alt: "Dark ticket: Unlock the client, 3 Stars, with email, phone and LinkedIn",
+    title: "A ticket that explains Stars",
+    why: "Stars are new to most visitors. The ticket shows the whole idea at a glance: spend 3 Stars and get the client’s email, phone and LinkedIn.",
+  },
+  {
+    src: projects,
+    alt: "Open projects from the homepage, each with its Star cost",
+    title: "Real projects on the first screen",
+    why: "Real listings show there is work here before anyone signs up. Each one shows its Star cost up front, so there are no surprises later.",
+    wide: true,
+  },
+];
+---
+
+<section class="section reasons" id="hero">
+  <div class="head">
+    <h2>Why the hero looks this way</h2>
+    <p>
+      The hero is the first screen people see. It has to show a freelancer three things quickly: what ClientsCave does,
+      that there is work here, and what it costs.
+    </p>
+  </div>
+  <div class="grid">
+    {
+      parts.map((part) => (
+        <article class:list={{ wide: part.wide }}>
+          <Image
+            src={part.src}
+            alt={part.alt}
+            widths={part.wide ? [800, 1400, 2000, 2720] : [640, 1000, 1384]}
+            sizes={part.wide ? "(max-width: 800px) 280vw, 90vw" : "(max-width: 800px) 90vw, 45vw"}
+          />
+          <h3>{part.title}</h3>
+          <p>{part.why}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .reasons { background: var(--deep); color: var(--on-deep); }
+  .head {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 24px 64px;
+    align-items: end;
+    margin-bottom: clamp(36px, 3.4vw, 64px);
+  }
+  p { color: var(--on-deep-muted); }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(48px, 4vw, 76px) clamp(20px, 1.7vw, 32px);
+  }
+  .wide { grid-column: 1 / -1; }
+  img { width: 100%; border-radius: var(--radius); }
+  h3 { margin-top: 24px; font-size: 1.2em; font-weight: 600; line-height: 1.3; }
+  article p { margin-top: 6px; max-width: 34em; }
+
+  @media (max-width: 960px) {
+    .head { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 800px) {
+    .grid { grid-template-columns: 1fr; }
+    /* Show one project at a readable size instead of three tiny ones. */
+    .wide img { aspect-ratio: 440 / 202; object-fit: cover; object-position: 3.8% 0; }
+  }
+</style>
