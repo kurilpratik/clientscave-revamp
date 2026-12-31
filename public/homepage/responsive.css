@@ -1,0 +1,150 @@
+/* Layouts below the 1440px design: laptop, then tablet, then phone.
+   !important is only used where the design sets the value inline. */
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* Position with translate, so turning the marks doesn't move them. */
+.back .mark { translate: 0 -50%; transform: none !important; }
+.back .mark:first-child { transform: scaleX(-1) !important; }
+
+/* Laptop: same layout, scaled to fit. */
+@media (max-width: 1439px) {
+  :root { --spacing-margin: 6.667vw; --text-4xl: 7.2vw; --text-3xl: 5.3vw; }
+  .hero { padding: 5vw 5vw 40px; }
+  .herotop { min-height: 38.6vw; }
+  .copy { width: 47.9vw; }
+  .find { width: 100%; max-width: 600px; }
+  .starpic { right: -3.6vw; top: -4vw; width: 45vw; height: 45vw; }
+  .back .mark { left: calc(-270px - (1440px - 100vw) / 2); }
+  .back .mark:first-child { left: calc(-270px - (1440px - 100vw) / 2) !important; }
+  .back .mark:nth-child(2) { left: auto; right: calc(-270px - (1440px - 100vw) / 2) !important; }
+  .calc { width: 100%; max-width: 760px; }
+  .keep { grid-template-columns: minmax(0, 1fr); }
+  .sf .ft { flex-wrap: wrap; }
+  #field { width: 100%; height: auto; }
+}
+
+@media (max-width: 1200px) {
+  .facts br { display: none; }
+  .tile > p { margin-bottom: 24px; }
+  .find input { padding: 0 14px; font-size: 16px; }
+  .find button { padding: 0 18px; }
+  .pc { padding-left: 18px; padding-right: 18px; }
+  .deephead { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .ticket { grid-template-columns: minmax(0, 1fr) 380px; }
+  .big { font-size: 34px; }
+  /* No room at the sides, so the marks sit above and below the text. */
+  .back { padding-top: 190px; padding-bottom: 190px; }
+  .back .mark { width: 260px; height: 260px; translate: -50% -50%; }
+  .back .mark:first-child, .back .mark:nth-child(2) { left: 50% !important; right: auto !important; }
+  .back .mark:first-child { top: 0; }
+  .back .mark:nth-child(2) { top: 100%; }
+  .back h2 { font-size: 60px; }
+}
+
+/* Tablet: one column for most sections. */
+@media (max-width: 1023px) {
+  :root { --text-2xl: 42px; --text-4xl: clamp(34px, 12.8vw, 84px); }
+  .hero { padding: 48px 40px 32px; }
+  .herotop { display: block; min-height: 0; }
+  .copy { width: auto; }
+  .starpic { position: relative; inset: auto; display: block; width: min(100%, 520px); height: auto; aspect-ratio: 1; margin: 20px auto 0; }
+  .pass { right: max(0px, 50% - 270px); bottom: 24px; }
+  .fresh { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 32px; }
+  .facts { grid-template-columns: 1fr 1fr; row-gap: 48px; }
+  .facts div:nth-child(odd) { border-left: 0; }
+  .deephead { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .ticket { grid-template-columns: minmax(0, 1fr); }
+  .stub { border-left: 0; border-top: 2px dashed var(--color-line); }
+  .stub::before, .stub::after { top: -15px; bottom: auto; }
+  .stub::before { left: -14px; }
+  .stub::after { left: auto; right: -14px; }
+  .trio { grid-template-columns: minmax(0, 1fr); }
+  .tile { min-height: 0; }
+  .tile > p { margin-bottom: 0; }
+  .tile > p + div { margin-top: 28px !important; }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .cards, .sampler { max-width: 560px; margin-left: auto; margin-right: auto; }
+  .sampler { flex-wrap: wrap; gap: 14px 20px; }
+  .sampler > span:nth-of-type(2) { order: 1; flex-basis: 100%; }
+  .sampler .btn { order: 2; flex: 1 0 100%; }
+  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .people { column-gap: 32px; }
+  body main ~ .sf { padding-left: var(--spacing-margin); padding-right: var(--spacing-margin); }
+}
+
+@media (max-width: 900px) {
+  .sh { padding: 0 calc(var(--spacing-margin) - 10px) 0 var(--spacing-margin) !important; }
+  .sh .mn > div { padding-left: var(--spacing-margin) !important; padding-right: var(--spacing-margin) !important; }
+}
+
+/* Phone. */
+@media (max-width: 700px) {
+  :root { --spacing-margin: 20px; --text-lg: 18px; --text-2xl: 34px; --text-3xl: clamp(36px, 12vw, 64px); --radius-panel: 22px; }
+  .sh .ac { display: none !important; }
+
+  .hero { margin: 0 8px; margin-top: 8px !important; padding: 36px 16px 16px; }
+  .copy .lead { margin-top: 20px !important; }
+  .find { flex-direction: column; margin-top: 28px; }
+  .find input { flex: none; height: 52px; padding: 0 12px; }
+  .herotop { padding-bottom: 44px; } /* lets the ticket hang below the photo */
+  .starpic { margin-top: 12px; }
+  .pass { width: min(300px, 100%); bottom: 8px; }
+  .pass > div:first-child { padding: 0 20px !important; }
+  .pass > div:first-child > span:first-child { font-size: 19px !important; }
+  .pass > div:last-child { margin: 0 20px !important; }
+  .fresh { margin-top: 28px; }
+
+  .facts { padding-top: 56px; padding-bottom: 64px; row-gap: 40px; }
+  .facts div { padding: 0 12px; }
+  .facts strong { font-size: 48px; }
+
+  .list { padding-top: 16px; padding-bottom: 80px; }
+  .chips { justify-content: center; gap: 7px; }
+  .list .chip { padding: 0 11px; font-size: 15px; }
+  .deep, .proof, .packs, .clients, .faq { padding-top: 80px; padding-bottom: 80px; }
+  .deephead { margin-bottom: 36px; }
+  .body, .stub { padding: 28px 22px; }
+  .body h3 { font-size: 26px !important; }
+  .trio { margin-top: 36px; }
+  .tile { padding: 26px 22px; }
+  .tile h3 { font-size: 27px; }
+  .tile > img { height: 240px !important; }
+  .tile > img + div { padding: 26px 22px !important; }
+
+  .keep { margin: 0 8px 8px; padding: 64px 12px 12px; gap: 36px; }
+  .keep > div:first-child { padding: 0 8px; }
+  .calc { padding: 24px 18px; }
+  .calc > div:first-child { gap: 16px; }
+  .calc output { font-size: 36px !important; }
+  .calc > div:nth-of-type(2) { flex-wrap: wrap; }
+  .bar { height: 56px; font-size: 17px; }
+  .bar span { padding: 0 14px; }
+
+  .back { margin-top: 64px !important; padding-top: 150px; padding-bottom: 150px; }
+  .back .mark { width: 200px; height: 200px; }
+  .back h2 { font-size: 44px; }
+  .terms { grid-template-columns: minmax(0, 330px); gap: 28px; margin-top: 32px; }
+
+  .kc { padding: 26px 22px; }
+  .sampler { padding: 22px; }
+
+  .revs { padding-bottom: 80px; }
+  .revtop { margin-bottom: 44px; }
+  .big { font-size: 26px; line-height: 1.25; }
+  .wall, .people { grid-template-columns: minmax(0, 1fr); }
+  .wall { gap: 14px; }
+  .people { margin-top: 44px; }
+  .people > :nth-last-child(2) { border-bottom: 0; }
+  .fq p { padding-right: 0 !important; }
+
+  [aria-label="Find your project"] { padding-top: 80px !important; }
+  [aria-label="Find your project"] > div { display: block !important; }
+  [aria-label="Find your project"] > div > div { width: auto !important; margin-top: 24px; padding: 0 !important; }
+  #field { margin-top: 24px !important; }
+}
+
+/* Touch screens keep a tapped card "hovered", so don't leave it lifted. */
+@media (hover: none) {
+  .motion .pc:hover { translate: none; }
+}

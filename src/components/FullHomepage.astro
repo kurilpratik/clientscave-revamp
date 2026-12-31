@@ -1,5 +1,6 @@
 ---
-// The homepage design lives in public/homepage/index.html and is drawn at 1440px.
+// The homepage lives in public/homepage/index.html. Wide screens see it drawn at 1440px and
+// scaled to fit; phones see its phone layout at full size.
 // This section previews the top of it; the button opens the whole page.
 const src = "/homepage/index.html";
 ---
@@ -31,7 +32,9 @@ const src = "/homepage/index.html";
 
   function fit() {
     const doc = frame.contentDocument;
-    const scale = box.clientWidth / DESIGN_WIDTH;
+    const width = box.clientWidth < 700 ? box.clientWidth : DESIGN_WIDTH;
+    const scale = box.clientWidth / width;
+    frame.style.width = `${width}px`;
     const end = doc?.querySelector(LAST_SECTION)?.getBoundingClientRect().bottom || 2974;
     frame.style.height = `${doc?.body?.offsetHeight || 10138}px`;
     frame.style.transform = `scale(${scale})`;

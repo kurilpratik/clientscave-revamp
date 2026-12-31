@@ -74,18 +74,26 @@
     const PETAL = 45;    // a star looks the same every 45 degrees, so it rests on one
     const TOP_SPEED = 620; // degrees per second
 
-    const stars = [...field.querySelectorAll("use")].map((el) => {
-      const size = +el.getAttribute("width");
-      return {
-        el, size,
-        x: +el.getAttribute("x") + size / 2,
-        y: +el.getAttribute("y") + size / 2,
-        angle: 0, speed: 0,
-      };
-    });
-    const picked = stars.find((s) => s.el.classList.contains("on"));
+    let stars, picked;
     const moving = new Set();
     let last = 0;
+
+    function read() {
+      moving.clear();
+      stars = [...field.querySelectorAll("use")].map((el) => {
+        const size = +el.getAttribute("width");
+        el.removeAttribute("transform");
+        return {
+          el, size,
+          x: +el.getAttribute("x") + size / 2,
+          y: +el.getAttribute("y") + size / 2,
+          angle: 0, speed: 0,
+        };
+      });
+      picked = stars.find((s) => s.el.classList.contains("on"));
+    }
+    read();
+    field.addEventListener("relayout", read);
 
     function push(star, speed) {
       if (Math.abs(speed) > Math.abs(star.speed) || speed * star.speed < 0) star.speed = speed;
@@ -115,9 +123,9 @@
     }
 
     let from = null;
-    field.addEventListener("pointermove", (e) => {
+    const brush = (e) => {
       const box = field.getBoundingClientRect();
-      const scale = 1440 / box.width;
+      const scale = field.viewBox.baseVal.width / box.width;
       const at = { x: (e.clientX - box.left) * scale, y: (e.clientY - box.top) * scale };
       const dx = from ? at.x - from.x : 1;
       const dy = from ? at.y - from.y : 0;
@@ -128,7 +136,9 @@
         const gap = Math.max(0, Math.hypot(star.x - at.x, star.y - at.y) - star.size / 2);
         if (gap < REACH) push(star, way * TOP_SPEED * (1 - gap / REACH) * (star === picked ? 0.6 : 1));
       }
-    });
+    };
+    field.addEventListener("pointermove", brush);
+    field.addEventListener("pointerdown", brush); // a tap on a touch screen
     field.addEventListener("pointerleave", () => { from = null; });
 
     // Once, on arrival: a wave of turning spreads out from the orange star.
@@ -139,6 +149,6 @@
         const away = Math.hypot(star.x - picked.x, star.y - picked.y);
         setTimeout(() => push(star, 330), away * 1.1);
       }
-    }, { threshold: 0.4 }).observe(field);
+    }, { threshold: 0.3 }).observe(field);
   }
 })();

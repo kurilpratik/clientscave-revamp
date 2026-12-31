@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><style data-doop-tokens>:root{--color-ground:#F4F6EE;--color-surface:#FFFFFF;--color-ink:#161C11;--color-muted:#56604D;--color-line:#D3DAC6;--color-primary:#2E6417;--color-primary-hover:#234E11;--color-deep:#17300C;--color-deep-line:#3A5530;--color-on-deep:#EEF3E4;--color-on-deep-muted:#B7C7A8;--color-star:#F0802F;--color-leaf-soft:#E6F1D0;--color-leaf:#A9D468;--color-action:#2E6417;--color-action-hover:#234E11;--color-on-action:#FFFFFF;--radius-control:8px;--radius-sheet:14px;--radius-panel:28px;--spacing-margin:96px;--font-body:"Geist", sans-serif;--font-display:"Source Serif 4", serif;--text-sm:14px;--text-base:16px;--text-lg:19px;--text-xl:26px;--text-2xl:48px;--text-3xl:76px;--text-4xl:104px}</style><link rel="stylesheet" data-doop-webfonts href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap"><meta charset="utf-8"><meta name="viewport" content="width=1440"><meta name="robots" content="noindex"><title>ClientsCave homepage design</title><style>
+<!DOCTYPE html><html lang="en"><head><style data-doop-tokens>:root{--color-ground:#F4F6EE;--color-surface:#FFFFFF;--color-ink:#161C11;--color-muted:#56604D;--color-line:#D3DAC6;--color-primary:#2E6417;--color-primary-hover:#234E11;--color-deep:#17300C;--color-deep-line:#3A5530;--color-on-deep:#EEF3E4;--color-on-deep-muted:#B7C7A8;--color-star:#F0802F;--color-leaf-soft:#E6F1D0;--color-leaf:#A9D468;--color-action:#2E6417;--color-action-hover:#234E11;--color-on-action:#FFFFFF;--radius-control:8px;--radius-sheet:14px;--radius-panel:28px;--spacing-margin:96px;--font-body:"Geist", sans-serif;--font-display:"Source Serif 4", serif;--text-sm:14px;--text-base:16px;--text-lg:19px;--text-xl:26px;--text-2xl:48px;--text-3xl:76px;--text-4xl:104px}</style><link rel="stylesheet" data-doop-webfonts href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ClientsCave homepage design</title><style>
 *{margin:0;box-sizing:border-box}
 body{background:var(--color-ground);color:var(--color-ink);font-family:var(--font-body);font-size:var(--text-base);line-height:1.55;-webkit-font-smoothing:antialiased}
 h1,h2{font-family:var(--font-display);font-weight:700;letter-spacing:-.025em;text-wrap:balance}
@@ -218,7 +218,7 @@ body main~.sf .cta{display:none}
 :where([data-doop-instance="c7fkxwh25r"]) .sf nav:last-of-type, .sf:where([data-doop-instance="c7fkxwh25r"]) nav:last-of-type {margin-left:0}
 }
 </style>
-<link rel="stylesheet" href="motion.css"><script src="motion.js"></script>
+<link rel="stylesheet" href="responsive.css"><link rel="stylesheet" href="motion.css"><script src="motion.js"></script>
 </head><body>
 <header class="sh" data-doop-instance="c8qs0mn5s2"><a class="lg" href="#"><img src="assets/zbH5mV_1c0.png" alt="ClientsCave" width="184" height="36"></a><nav class="nv"><a href="#projects">Projects</a><a href="#pricing">Pricing</a><a href="#clients">Professionals</a></nav><div class="ac"><a class="li" href="#">Log in</a><a class="btn" href="#" data-doop-instance="c53hqbodvo" data-tone="primary"><span>Create account</span></a></div><details class="mn"><summary aria-label="Menu"><i></i></summary><div><a href="#projects">Projects</a><a href="#pricing">Pricing</a><a href="#clients">Professionals</a><a href="#">Log in</a><a href="#">Create account</a></div></details></header>
 <main>
@@ -240,9 +240,9 @@ body main~.sf .cta{display:none}
 </div>
 </section>
 <section class="wrap facts" aria-label="ClientsCave in numbers">
-<div><strong>173</strong><p>projects open right now,<br>in 15 categories</p></div>
-<div><strong>1,203</strong><p>professionals listed in<br>the directory</p></div>
-<div><strong>4.7</strong><p>out of 5 on G2, from<br>16 reviews</p></div>
+<div><strong>173</strong><p>projects open right now, <br>in 15 categories</p></div>
+<div><strong>1,203</strong><p>professionals listed in <br>the directory</p></div>
+<div><strong>4.7</strong><p>out of 5 on G2, from <br>16 reviews</p></div>
 <div><strong>0%</strong><p>commission on anything you agree with a client</p></div>
 </section>
 <section class="wrap list" id="projects">
@@ -376,7 +376,22 @@ function calc(){var d=+deal.value,x=d*rate/100;$('#dv').textContent=m(d);$('#lb'
 deal.addEventListener('input',calc);
 rates.forEach(function(b){b.addEventListener('click',function(){rate=+b.dataset.r;press(b,rates);calc()})});
 })();
-(function(){var f=document.getElementById('field'),c=25,s=49.92;for(var i=0;i<173;i++){var u=document.createElementNS('http://www.w3.org/2000/svg','use'),on=i===92,x=96+(i%c+.5)*s,y=60+(Math.floor(i/c)+.5)*s,dx=x-969.6,dy=y-234.7,D=Math.hypot(dx,dy)||1,push=on?0:Math.sqrt(D*D+6400)-D,z=on?124:Math.min(42,20+D*.14);x+=dx/D*push;y+=dy/D*push;u.setAttribute('href','#ast');u.setAttribute('width',z);u.setAttribute('height',z);u.setAttribute('x',x-z/2);u.setAttribute('y',y-z/2);if(on)u.setAttribute('class','on');f.appendChild(u)}})();
+// 173 stars in rows. Narrower screens get fewer, larger columns.
+(function(){
+var f=document.getElementById('field'),N=173,PICK=92,s=49.92,cols=0;
+for(var i=0;i<N;i++){var u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#ast');if(i===PICK)u.setAttribute('class','on');f.appendChild(u)}
+function lay(){
+var c=innerWidth<=480?11:innerWidth<=700?17:25;if(c===cols)return;cols=c;
+var x0=c===25?96:33,W=c===25?1440:c*s+66,H=c===25?480:Math.ceil(N/c)*s+110;
+var ox=x0+(PICK%c+.5)*s,oy=60+(Math.floor(PICK/c)+.5)*s;
+f.setAttribute('viewBox','0 0 '+W+' '+H);f.setAttribute('width',W);f.setAttribute('height',H);
+[].forEach.call(f.children,function(u,i){var on=i===PICK,x=x0+(i%c+.5)*s,y=60+(Math.floor(i/c)+.5)*s,dx=x-ox,dy=y-oy,D=Math.hypot(dx,dy)||1,push=on?0:Math.sqrt(D*D+6400)-D,z=on?124:Math.min(42,20+D*.14);x+=dx/D*push;y+=dy/D*push;u.setAttribute('width',z);u.setAttribute('height',z);u.setAttribute('x',x-z/2);u.setAttribute('y',y-z/2)});
+f.dispatchEvent(new Event('relayout'));
+}
+lay();addEventListener('resize',lay);
+// The phone menu closes once a link in it is used.
+var menu=document.querySelector('.mn');menu.addEventListener('click',function(e){if(e.target.closest('a'))menu.open=false});
+})();
 </script><script>
 // Links without a destination yet stay put instead of jumping to the top.
 document.addEventListener('click',function(e){var a=e.target.closest('a[href="#"]');if(a)e.preventDefault()});
